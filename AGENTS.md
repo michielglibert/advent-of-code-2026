@@ -7,7 +7,7 @@ This project compares the user's manual solutions with independently written AI 
 - `manual-solutions/`: the user's solutions; preserve these files.
 - `manual-solutions/src/bin/dayXX/`: each day's assignment, input, and manual Rust files.
 - `ai-solutions/`: the independent AI solutions.
-- `ai-solutions/src/bin/dayXX/`: place copied assignments and inputs, and the AI's `part1.rs` and `part2.rs`, here.
+- `ai-solutions/src/bin/dayXX/`: each day's copied assignment and input, with `main.rs` as the binary entry point and `part1.rs` and `part2.rs` as modules.
 
 The current day is `day01`. Its assignment is named `day1.md`; use the actual assignment filename present in each day folder, including `dayXX.md` when used.
 
@@ -23,8 +23,8 @@ The current day is `day01`. Its assignment is named `day1.md`; use the actual as
 1. Locate the requested day under `manual-solutions/src/bin/dayXX/` using filenames only.
 2. Before reading the assignment or input and before writing a solution, copy only the assignment and input files into `ai-solutions/src/bin/dayXX/`, preserving their filenames. Never copy the manual Rust files.
 3. Read the copied assignment and input files.
-4. Independently write Rust solutions in `ai-solutions/src/bin/dayXX/part1.rs` and `ai-solutions/src/bin/dayXX/part2.rs`. Do not modify the manual solutions.
-5. At the very top of both solution files, include a clear Rust comment declaring AI use and the actual model used, for example:
+4. Implement each part independently in its own module. Each module exposes a `solve` function that takes the puzzle input as `&str` and returns its answer. In the day's `main.rs`, declare both modules, load the copied input once with `include_str!`, and print the labeled answers from `part1::solve(input)` and `part2::solve(input)` in order. Do not modify the manual solutions.
+5. At the very top of all three Rust files, include a clear Rust comment declaring AI use and the actual model used, for example:
 
    ```rust
    // This solution was generated using AI.
@@ -32,6 +32,6 @@ The current day is `day01`. Its assignment is named `day1.md`; use the actual as
    ```
 
    Replace the placeholder with the known model identity; never invent a model name or version. If the exact identity is unavailable, state that explicitly.
-6. Verify the independently written solutions using the assignment's examples and the copied input where practical. Verification must respect the same reading restrictions.
+6. Check each part against the assignment's examples and run the daily binary on the copied input with `cargo run --bin dayXX` from `ai-solutions/`. Verification must respect the same reading restrictions.
 
 Choose efficient algorithms and keep the Rust code minimal, clear, and human-readable. No additional solution-style rules apply.
