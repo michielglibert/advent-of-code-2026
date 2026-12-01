@@ -1,0 +1,18 @@
+# Cargo build output (one per crate)
+target/
+
+# Rust backup files
+**/*.rs.bk
+
+# Debug info (MSVC)
+*.pdb
+
+# Puzzle inputs (AoC asks that inputs are not shared publicly)
+manual-solutions/src/bin/day*/input
+ai-solutions/**/input
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
